@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT Ads Management in Australia | E-Web Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS — E-Web Marketing Brand
+═══════════════════════════════════════════════════ */
+:root {
+  --navy:       #14335C;
+  --navy-dark:  #0D2240;
+  --navy-deep:  #091829;
+  --orange:     #E8461A;
+  --orange-lt:  #FF5C2B;
+  --orange-bg:  #FFF2EE;
+  --white:      #FFFFFF;
+  --off-white:  #F5F7FA;
+  --grey-lt:    #EEF1F5;
+  --grey-md:    #D0D8E4;
+  --grey:       #8A96A8;
+  --grey-dk:    #4A5568;
+  --text:       #1A202C;
+  --green:      #22C55E;
+  --green-bg:   #E8FDF1;
+  --amber:      #F59E0B;
+  --amber-bg:   #FFFBEB;
+  --teal:       #0891B2;
+
+  --radius:     8px;
+  --radius-lg:  14px;
+  --shadow:     0 2px 12px rgba(0,0,0,.08);
+  --shadow-md:  0 4px 24px rgba(0,0,0,.12);
+  --shadow-lg:  0 8px 40px rgba(0,0,0,.18);
+}
+
+/* ═══════════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ═══════════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════════ */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.section { padding: 80px 0; }
+.section--sm { padding: 52px 0; }
+.section--dark { background: var(--navy-deep); }
+.section--navy { background: var(--navy); }
+.section--grey { background: var(--off-white); }
+
+/* ═══════════════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════════════ */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--orange);
+  flex-shrink: 0;
+}
+.eyebrow--light { color: rgba(255,255,255,.6); }
+.eyebrow--light::before { background: rgba(255,255,255,.4); }
+
+.h1 { font-size: clamp(38px, 5vw, 58px); font-weight: 900; line-height: 1.08; letter-spacing: -.03em; }
+.h2 { font-size: clamp(26px, 3.5vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+.h3 { font-size: 19px; font-weight: 700; line-height: 1.3; }
+.h4 { font-size: 15px; font-weight: 700; }
+.body-lg { font-size: 17px; line-height: 1.7; color: var(--grey-dk); }
+.body { font-size: 15px; line-height: 1.75; color: var(--grey-dk); }
+.caption { font-size: 13px; color: var(--grey); line-height: 1.5; }
+.text-white { color: #fff; }
+.text-navy { color: var(--navy); }
+.text-orange { color: var(--orange); }
+.text-grey { color: var(--grey); }
+
+/* ═══════════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all .2s ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn--primary {
+  background: var(--orange);
+  color: #fff;
+  border-color: var(--orange);
+}
+.btn--primary:hover { background: var(--orange-lt); border-color: var(--orange-lt); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232,70,26,.35); }
+.btn--ghost {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255,255,255,.35);
+}
+.btn--ghost:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
+.btn--navy {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.btn--navy:hover { background: var(--navy-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(20,51,92,.35); }
+.btn--outline-navy { background: transparent; color: var(--navy); border-color: var(--navy); }
+.btn--outline-navy:hover { background: var(--navy); color: #fff; }
+.btn--lg { padding: 17px 34px; font-size: 16px; }
+
+/* ═══════════════════════════════════════════════════
+   HEADER / NAV
+═══════════════════════════════════════════════════ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--grey-lt);
+  box-shadow: 0 1px 8px rgba(0,0,0,.06);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.nav-logo {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: -.02em;
+}
+.nav-logo span { color: var(--orange); }
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--grey-dk);
+}
+.nav-links a:hover { color: var(--navy); }
+.nav-cta { margin-left: 16px; }
+
+/* ═══════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════ */
+.hero {
+  background: var(--navy-deep);
+  padding: 90px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 60% 50%, rgba(20,51,92,.6) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 90% 20%, rgba(232,70,26,.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+/* subtle dot grid */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  gap: 60px;
+  align-items: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(232,70,26,.15);
+  border: 1px solid rgba(232,70,26,.35);
+  color: #ff8060;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+.hero-badge-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.7); }
+}
+.hero-h1 {
+  font-size: clamp(40px, 5.5vw, 62px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  color: #fff;
+  margin-bottom: 22px;
+}
+.hero-h1 .accent {
+  color: var(--orange);
+  position: relative;
+}
+.hero-h1 .accent::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -4px;
+  height: 3px;
+  background: var(--orange);
+  border-radius: 2px;
+}
+.hero-sub {
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: rgba(255,255,255,.62);
+  margin-bottom: 32px;
+  max-width: 540px;
+}
+.hero-sub strong { color: rgba(255,255,255,.9); font-weight: 600; }
+.hero-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.hero-proof {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hero-proof-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255,255,255,.45);
+}
+.hero-proof-item svg { color: var(--green); }
+
+/* ChatGPT mockup */
+.chatgpt-mockup {
+  background: #0F1923;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+  overflow: hidden;
+}
+.mockup-topbar {
+  background: #161F2A;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.mockup-dots { display: flex; gap: 6px; }
+.mockup-dots span {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.mockup-dots .d1 { background: #FF5F57; }
+.mockup-dots .d2 { background: #FFBD2E; }
+.mockup-dots .d3 { background: #28CA41; }
+.mockup-brand {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,.7);
+  letter-spacing: .02em;
+}
+.mockup-body { padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; }
+.chat-user {
+  align-self: flex-end;
+  background: rgba(255,255,255,.08);
+  border-radius: 12px 12px 2px 12px;
+  padding: 11px 14px;
+  font-size: 13px;
+  color: rgba(255,255,255,.75);
+  font-style: italic;
+  max-width: 90%;
+  line-height: 1.5;
+}
+.chat-ai {
+  background: rgba(20,51,92,.6);
+  border-radius: 2px 12px 12px 12px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: rgba(255,255,255,.7);
+  line-height: 1.6;
+  max-width: 95%;
+}
+.chat-ai .ai-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 5px;
+  letter-spacing: .05em;
+}
+.sponsored-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--orange);
+  position: relative;
+}
+.sponsored-tag {
+  position: absolute;
+  top: -9px;
+  left: 14px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 100px;
+}
+.sponsored-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.sponsored-card-desc {
+  font-size: 11.5px;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.sponsored-card-url {
+  font-size: 11px;
+  color: var(--orange);
+  font-weight: 600;
+}
+.your-ad-label {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 8px;
+  border-top: 1px solid rgba(255,255,255,.06);
+  background: rgba(232,70,26,.08);
+}
+
+/* ═══════════════════════════════════════════════════
+   STAT STRIP
+═══════════════════════════════════════════════════ */
+.stat-strip {
+  background: var(--navy);
+  padding: 24px 0;
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-bottom: 3px solid var(--orange);
+}
+.stat-strip-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stat-item {
+  text-align: center;
+  padding: 0 20px;
+  border-right: 1px solid rgba(255,255,255,.12);
+}
+.stat-item:last-child { border-right: none; }
+.stat-val {
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -.02em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-val .orange { color: var(--orange); }
+.stat-lbl {
+  font-size: 11px;
+  color: rgba(255,255,255,.45);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+/* ═══════════════════════════════════════════════════
+   LOGOS STRIP
+═══════════════════════════════════════════════════ */
+.logos-strip {
+  background: var(--off-white);
+  padding: 28px 0;
+  border-bottom: 1px solid var(--grey-lt);
+}
+.logos-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--grey);
+  text-align: center;
+  margin-bottom: 18px;
+}
+.logos-row {
+  display: flex;
+  gap: 0;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.logo-chip {
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--grey);
+  border-right: 1px solid var(--grey-md);
+  white-space: nowrap;
+  letter-spacing: .02em;
+}
+.logo-chip:last-child { border-right: none; }
+
+/* ═══════════════════════════════════════════════════
+   SECTION HEADERS
+═══════════════════════════════════════════════════ */
+.section-header { margin-bottom: 52px; }
+.section-header--center { text-align: center; }
+.section-header--center .eyebrow { justify-content: center; }
+.section-header--center .eyebrow::before { display: none; }
+.section-subtext {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--grey-dk);
+  margin-top: 14px;
+  max-width: 660px;
+}
+.section-header--center .section-subtext { margin: 14px auto 0; }
+
+/* ═══════════════════════════════════════════════════
+   OPPORTUNITY / EDITORIAL SECTION
+═══════════════════════════════════════════════════ */
+.opp-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 64px;
+  align-items: start;
+}
+.opp-body p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--grey-dk);
+  margin-bottom: 18px;
+}
+.opp-body p strong { color: var(--navy); font-weight: 700; }
+.opp-body p em { color: var(--grey-dk); font-style: italic; }
+.pull-quote {
+  background: var(--navy-deep);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  position: relative;
+  margin-top: 28px;
+}
+.pull-quote::before {
+  content: '"';
+  position: absolute;
+  top: 12px;
+  left: 24px;
+  font-size: 80px;
+  line-height: 1;
+  color: var(--orange);
+  opacity: .25;
+  font-family: Georgia, serif;
+  font-weight: 900;
+}
+.pull-quote-text {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #fff;
+  font-style: italic;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 14px;
+}
+.pull-quote-attr {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Timeline sidebar */
+.timeline-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--grey-lt);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: sticky;
+  top: 90px;
+}
+.timeline-card-header {
+  background: var(--navy);
+  padding: 18px 22px;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255,255,255,.55);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.timeline-items { padding: 8px 0; }
+.tl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--grey-lt);
+  transition: background .15s;
+}
+.tl-item:last-child { border-bottom: none; }
+.tl-item.active { background: var(--orange-bg); }
+.tl-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--grey-lt);
+  border: 2px solid var(--grey-md);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--grey);
+  margin-top: 1px;
+}
+.tl-item.active .tl-dot {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(232,70,26,.15);
+}
+.tl-date {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 2px;
+}
+.tl-item.active .tl-date { color: var(--orange); }
+.tl-desc {
+  font-size: 13px;
+  color: var(--grey-dk);
+  line-height: 1.45;
+}
+.tl-item.active .tl-desc { color: var(--navy); font-weight: 500; }
+
+/* ═══════════════════════════════════════════════════
+   WHO WE HELP — INDUSTRY CARDS
+═══════════════════════════════════════════════════ */
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.industry-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--grey-lt);
+  padding: 28px 24px;
+  transition: all .2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.industry-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--grey-md);
+  transition: background .2s;
+}
+.industry-card.good::before { background: var(--green); }
+.industry-card.caution::before { background: var(--amber); }
+.industry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--grey-md);
+}
+.industry-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.industry-card.good .industry-icon { background: var(--green-bg); }
+.industry-card.caution .industry-icon { background: var(--amber-bg); }
+.industry-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding: 4px 10px;
+  border-radius: 100px;
+  margin-bottom: 10px;
+}
+.industry-badge.good { background: var(--green-bg); color: #166534; }
+.industry-badge.caution { background: var(--amber-bg); color: #92400e; }
+.industry-card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.industry-card p { font-size: 13.5px; line-height: 1.6; color: var(--grey-dk); }
+
+/* ═══════════════════════════════════════════════════
+   WHY US — 6 REASONS
+═══════════════════════════════════════════════════ */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.reason-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+  transition: all .2s;
+}
+.reason-card:hover {
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.18);
+}
+.reason-card.featured {
+  background: rgba(232,70,26,.12);
+  border-color: rgba(232,70,26,.4);
+  grid-column: span 2;
+}
+.reason-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.reason-num {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: #fff;
+  flex-shrink: 0;
+}
+.reason-card.featured .reason-num {
+  background: var(--orange);
+  box-shadow: 0 0 20px rgba(232,70,26,.4);
+}
+.reason-card h3 { font-size: 17px; font-weight: 800; color: #fff; }
+.reason-card.featured h3 { font-size: 20px; }
+.reason-card p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.55); }
+.reason-card.featured p { font-size: 15px; color: rgba(255,255,255,.7); }
+.standout-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: 8px;
+}
+
+/* ═══════════════════════════════════════════════════
+   SERVICES — 6 CARDS
+═══════════════════════════════════════════════════ */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.service-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--grey-lt);
+  padding: 28px 24px;
+  transition: all .2s;
+  border-top: 4px solid var(--navy);
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-top-color: var(--orange);
+}
+.service-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 14px;
+  transition: background .2s;
+}
+.service-card:hover .service-num { background: var(--orange); }
+.service-card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.service-card p { font-size: 13.5px; line-height: 1.65; color: var(--grey-dk); }
+
+/* ═══════════════════════════════════════════════════
+   VS GOOGLE — COMPARISON
+═══════════════════════════════════════════════════ */
+.vs-table-wrap {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--grey-lt);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.vs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.vs-table th {
+  padding: 18px 24px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.vs-table th:first-child { background: var(--off-white); color: var(--grey); width: 160px; }
+.vs-table th.chatgpt-col { background: var(--navy); color: #fff; }
+.vs-table th.google-col { background: var(--orange); color: #fff; }
+.vs-table td {
+  padding: 14px 24px;
+  font-size: 14px;
+  color: var(--grey-dk);
+  line-height: 1.5;
+  border-top: 1px solid var(--grey-lt);
+  vertical-align: top;
+}
+.vs-table td:first-child {
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--off-white);
+}
+.vs-table tr:nth-child(even) td { background: var(--grey-lt); }
+.vs-table tr:nth-child(even) td:first-child { background: #E8EDF2; }
+
+/* ═══════════════════════════════════════════════════
+   HOW IT WORKS — 4 CARDS
+═══════════════════════════════════════════════════ */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+.how-card {
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  background: var(--white);
+  border: 1px solid var(--grey-lt);
+  border-top: 3px solid var(--navy);
+  transition: all .2s;
+}
+.how-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-top-color: var(--orange); }
+.how-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.how-card h3 { font-size: 14.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.how-card p { font-size: 13px; line-height: 1.65; color: var(--grey-dk); }
+
+/* ═══════════════════════════════════════════════════
+   PLATFORM STATUS
+═══════════════════════════════════════════════════ */
+.platform-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.platform-col {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--grey-lt);
+}
+.platform-col-header {
+  padding: 16px 22px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.platform-col.live .platform-col-header { background: var(--green); color: #fff; }
+.platform-col.coming .platform-col-header { background: var(--amber); color: #fff; }
+.platform-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--grey-lt);
+  font-size: 14px;
+}
+.platform-item:last-child { border-bottom: none; }
+.platform-col.live .platform-item { background: #fff; color: var(--navy); }
+.platform-col.coming .platform-item { background: var(--amber-bg); color: var(--grey-dk); }
+.pi-icon {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.platform-col.live .pi-icon { background: var(--green-bg); color: var(--green); }
+.platform-col.coming .pi-icon { background: rgba(245,158,11,.15); color: var(--amber); }
+
+/* ═══════════════════════════════════════════════════
+   PRICING
+═══════════════════════════════════════════════════ */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.price-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  transition: all .2s;
+}
+.price-card:hover { background: rgba(255,255,255,.1); transform: translateY(-3px); }
+.price-card.highlight {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.price-val {
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -.02em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.price-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,.75);
+  margin-bottom: 4px;
+}
+.price-sub { font-size: 11.5px; color: rgba(255,255,255,.45); }
+.risk-box {
+  background: var(--green-bg);
+  border: 1.5px solid #86efac;
+  border-radius: var(--radius-lg);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.risk-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.risk-box p { font-size: 14.5px; font-weight: 600; color: #166534; line-height: 1.5; }
+
+/* ═══════════════════════════════════════════════════
+   PROOF / TESTIMONIALS
+═══════════════════════════════════════════════════ */
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.proof-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--grey-lt);
+  padding: 28px 24px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.proof-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--navy);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.stars { color: var(--amber); font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+.proof-quote {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--grey-dk);
+  font-style: italic;
+  margin-bottom: 18px;
+}
+.proof-author { font-size: 14px; font-weight: 800; color: var(--navy); }
+.proof-biz { font-size: 12px; color: var(--grey); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════════════
+   FAQ
+═══════════════════════════════════════════════════ */
+.faq-list { display: flex; flex-direction: column; gap: 10px; }
+.faq-item {
+  border: 1px solid var(--grey-lt);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all .2s;
+}
+.faq-item:hover { border-color: var(--navy); }
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  background: var(--off-white);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  gap: 12px;
+  transition: background .15s;
+}
+.faq-question:hover { background: #EEF2F8; }
+.faq-item.open .faq-question { background: var(--navy); color: #fff; }
+.faq-arrow {
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: transform .2s;
+  color: var(--grey);
+}
+.faq-item.open .faq-arrow { transform: rotate(45deg); color: rgba(255,255,255,.5); }
+.faq-answer {
+  display: none;
+  padding: 16px 22px 18px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--grey-dk);
+  border-top: 1px solid var(--grey-lt);
+  background: var(--white);
+}
+.faq-item.open .faq-answer { display: block; }
+
+/* ═══════════════════════════════════════════════════
+   LOCAL CALLOUT BOX
+═══════════════════════════════════════════════════ */
+.callout-box {
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 24px;
+}
+.callout-box.amber { background: var(--amber-bg); border: 1.5px solid #fde68a; }
+.callout-box.navy { background: var(--navy-deep); border: 1.5px solid rgba(255,255,255,.1); }
+.callout-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+.callout-box.amber p { font-size: 14px; line-height: 1.65; color: #78350f; }
+.callout-box.amber strong { color: #92400e; }
+.callout-box.navy p { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,.7); }
+
+/* ═══════════════════════════════════════════════════
+   PROCESS STEPPER
+═══════════════════════════════════════════════════ */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+  margin-top: 40px;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--navy), var(--orange));
+}
+.process-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+  padding-top: 52px;
+}
+.step-num {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--navy);
+  z-index: 1;
+}
+.process-step:last-child .step-num { background: var(--orange); box-shadow: 0 0 0 2px var(--orange); }
+.step-phase {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+.process-step h3 { font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.process-step p { font-size: 12.5px; line-height: 1.6; color: var(--grey-dk); }
+
+/* ═══════════════════════════════════════════════════
+   MID-PAGE CTA BANNER
+═══════════════════════════════════════════════════ */
+.mid-cta-banner {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+  padding: 52px 0;
+  text-align: center;
+  border-top: 4px solid var(--orange);
+}
+.mid-cta-banner h2 { color: #fff; margin-bottom: 12px; }
+.mid-cta-banner p { color: rgba(255,255,255,.6); margin-bottom: 26px; font-size: 16px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+/* ═══════════════════════════════════════════════════
+   FINAL CTA FORM
+═══════════════════════════════════════════════════ */
+.cta-form-section {
+  background: var(--navy-deep);
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+.cta-form-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,70,26,.1) 0%, transparent 70%);
+}
+.cta-form-inner {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 64px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+.cta-form-box {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.form-full { margin-bottom: 12px; }
+.form-field input, .form-field select {
+  width: 100%;
+  background: rgba(255,255,255,.08);
+  border: 1.5px solid rgba(255,255,255,.15);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: #fff;
+  transition: border-color .2s;
+  outline: none;
+}
+.form-field input::placeholder { color: rgba(255,255,255,.35); }
+.form-field input:focus { border-color: var(--orange); }
+.form-submit {
+  width: 100%;
+  padding: 17px;
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: all .2s;
+  letter-spacing: .01em;
+}
+.form-submit:hover { background: var(--orange-lt); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,70,26,.4); }
+.form-note { text-align: center; font-size: 12.5px; color: rgba(255,255,255,.35); margin-top: 12px; }
+.cta-left h2 { color: #fff; margin-bottom: 18px; }
+.cta-left p { color: rgba(255,255,255,.6); font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+.cta-reassurances { display: flex; flex-direction: column; gap: 10px; }
+.cta-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(255,255,255,.65);
+}
+.cta-check-icon {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+.site-footer {
+  background: var(--navy-deep);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 24px 0;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-logo { font-size: 18px; font-weight: 900; color: #fff; }
+.footer-logo span { color: var(--orange); }
+.footer-copy { font-size: 12.5px; color: rgba(255,255,255,.35); }
+.footer-links {
+  display: flex;
+  gap: 20px;
+  font-size: 12.5px;
+  color: rgba(255,255,255,.4);
+}
+.footer-links a:hover { color: rgba(255,255,255,.7); }
+
+/* ═══════════════════════════════════════════════════
+   DEVELOPER NOTES (hidden from visitors)
+═══════════════════════════════════════════════════ */
+.dev-note {
+  background: #fffde7;
+  border: 1px dashed #f59e0b;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  color: #78350f;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+.dev-note strong { color: #92400e; }
+
+/* ═══════════════════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════════════════ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up:nth-child(2) { transition-delay: .08s; }
+.fade-up:nth-child(3) { transition-delay: .16s; }
+.fade-up:nth-child(4) { transition-delay: .24s; }
+.fade-up:nth-child(5) { transition-delay: .32s; }
+.fade-up:nth-child(6) { transition-delay: .40s; }
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .hero-inner, .opp-grid, .cta-form-inner { grid-template-columns: 1fr; }
+  .chatgpt-mockup { max-width: 480px; margin: 0 auto; }
+  .timeline-card { position: static; }
+  .industry-grid, .services-grid, .proof-grid { grid-template-columns: 1fr 1fr; }
+  .how-grid, .process-steps { grid-template-columns: 1fr 1fr; }
+  .reasons-grid { grid-template-columns: 1fr; }
+  .reason-card.featured { grid-column: span 1; }
+  .process-steps::before { display: none; }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .section { padding: 52px 0; }
+  .hero { padding: 60px 0 52px; }
+  .industry-grid, .services-grid, .proof-grid, .how-grid, .pricing-grid, .platform-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .stat-strip-inner { flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .stat-item { border-right: none; padding: 8px 16px; }
+  .vs-table th:first-child { display: none; }
+  .vs-table td:first-child { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="container">
+    <nav class="nav">
+      <a href="/" class="nav-logo">e<span>web</span>marketing</a>
+      <ul class="nav-links">
+        <li><a href="/seo/">SEO</a></li>
+        <li><a href="/google-ads/">Google Ads</a></li>
+        <li><a href="/meta-ads/">Meta Ads</a></li>
+        <li><a href="/geo/">GEO</a></li>
+        <li><a href="/about-us/">About</a></li>
+        <li><a href="/contact-us/">Contact</a></li>
+      </ul>
+      <a href="#book" class="btn btn--primary nav-cta">Book a Free Call</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Live in Australia · ChatGPT Ads Agency
+        </div>
+        <h1 class="hero-h1">
+          ChatGPT Ads<br>
+          Management in<br>
+          <span class="accent">Australia</span>
+        </h1>
+        <p class="hero-sub">
+          Be the brand ChatGPT puts forward — while your competitors are still deciding whether this channel is real. <strong>We're already running live campaigns.</strong>
+        </p>
+        <div class="hero-btns">
+          <a href="#book" class="btn btn--primary btn--lg">Book a Free Strategy Call →</a>
+          <a href="#how-it-works" class="btn btn--ghost btn--lg">See how it works</a>
+        </div>
+        <div class="hero-proof">
+          <div class="hero-proof-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="7" fill="#22C55E"/><path d="M4 7l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            No lock-in contracts
+          </div>
+          <div class="hero-proof-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="7" fill="#22C55E"/><path d="M4 7l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            No minimum spend on platform
+          </div>
+          <div class="hero-proof-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="7" fill="#22C55E"/><path d="M4 7l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Live campaigns running now
+          </div>
+        </div>
+      </div>
+
+      <!-- ChatGPT Mockup -->
+      <div class="chatgpt-mockup">
+        <div class="mockup-topbar">
+          <div class="mockup-dots">
+            <span class="d1"></span><span class="d2"></span><span class="d3"></span>
+          </div>
+          <div class="mockup-brand">ChatGPT · Free tier · Ads eligible</div>
+          <div style="width:44px"></div>
+        </div>
+        <div class="mockup-body">
+          <div class="chat-user">
+            "What's the best accounting software for a 15-person professional services firm in Australia?"
+          </div>
+          <div class="chat-ai">
+            <div class="ai-label">ChatGPT</div>
+            For a 15-person Australian firm, the top options are Xero, MYOB and QuickBooks. Xero leads for cloud-native teams needing real-time bank feeds and multi-user access. MYOB suits firms with complex Australian compliance needs...
+          </div>
+          <div style="font-size:11px;color:rgba(255,255,255,.25);padding:0 2px">↓ Sponsored placement appears below the organic answer</div>
+          <div class="sponsored-card">
+            <span class="sponsored-tag">Sponsored</span>
+            <div class="sponsored-card-title">E-Web Marketing — ChatGPT Ads Australia</div>
+            <div class="sponsored-card-desc">Running live ChatGPT Ads for Australian businesses. Honest results, no lock-in. Free strategy call today.</div>
+            <div class="sponsored-card-url">ewebmarketing.au/chatgpt-ads</div>
+          </div>
+          <div class="your-ad-label">⬆ This is exactly where YOUR ad appears</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stat Strip -->
+<div class="stat-strip">
+  <div class="container">
+    <div class="stat-strip-inner">
+      <div class="stat-item">
+        <div class="stat-val"><span class="orange">17 Apr</span> 2026</div>
+        <div class="stat-lbl">Live in Australia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">$<span class="orange">0</span></div>
+        <div class="stat-lbl">Minimum spend on platform</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">[3,000<span class="orange">+</span>]</div>
+        <div class="stat-lbl">Australian businesses helped</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">[X<span class="orange">+</span>]</div>
+        <div class="stat-lbl">Years in business</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">Paid<span class="orange">+</span>GEO</div>
+        <div class="stat-lbl">Full AI journey covered</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Logo Strip -->
+<div class="logos-strip">
+  <div class="container">
+    <div class="logos-label">Trusted by leading Australian businesses</div>
+    <div class="logos-row">
+      <div class="logo-chip">[Client 1]</div>
+      <div class="logo-chip">[Client 2]</div>
+      <div class="logo-chip">[Client 3]</div>
+      <div class="logo-chip">[Client 4]</div>
+      <div class="logo-chip">[Client 5]</div>
+      <div class="logo-chip">[Client 6]</div>
+      <div class="logo-chip">[Client 7]</div>
+      <div class="logo-chip">[Client 8]</div>
+    </div>
+    <div class="dev-note" style="margin-top:16px"><strong>Developer:</strong> Replace [Client N] chips with actual client logos as &lt;img&gt; elements. Use grayscale filter on hover for clean look.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     THE OPPORTUNITY
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="opp-grid">
+      <div class="opp-body">
+        <div class="eyebrow">The Opportunity</div>
+        <h2 class="h2" style="color:var(--navy);margin-bottom:24px">ChatGPT Ads went live in Australia.<br>Most businesses haven't moved yet.</h2>
+        <p>ChatGPT Ads have been live in Australia since <strong>17 April 2026</strong> — one of the first international markets outside the US. CPC bidding, Conversions API, pixel measurement and a self-serve Ads Manager with <strong>no minimum spend</strong> are all live now. This is not a pilot. It never was.</p>
+        <p>Most agencies are still writing blog posts about whether ChatGPT Ads are worth it. <strong>We are running them.</strong> Live campaigns, real client budgets, real conversion tracking in our portfolio today. The first time we open the Ads Manager will not be on your account.</p>
+        <p>Here is the part nobody else will say out loud: <em>a keyword tells you what someone searched. A conversation tells you what they are actually thinking through.</em> Someone asking ChatGPT <em>"I run a 12-person professional services firm spending 40 hours a month on manual invoicing, what should we look at?"</em> has handed you their situation, their constraint, and their buying stage in one sentence. <strong>No keyword in history has ever done that.</strong></p>
+        <p>This is not a Google Ads replacement. It is the additive layer for considered-purchase categories, B2B, and businesses where buyers research for weeks before deciding. Three years from now, the brands that got in here in 2026 have a back-catalogue of performance data the late entrants cannot buy.</p>
+        <div class="pull-quote">
+          <p class="pull-quote-text">"A keyword tells you what someone searched. A conversation tells you what they are actually thinking through. No keyword in history has ever done that."</p>
+          <div class="pull-quote-attr">— E-Web Marketing, Chatswood NSW</div>
+        </div>
+      </div>
+      <div>
+        <div class="timeline-card">
+          <div class="timeline-card-header">Platform Timeline</div>
+          <div class="timeline-items">
+            <div class="tl-item">
+              <div class="tl-dot">1</div>
+              <div>
+                <div class="tl-date">February 2026</div>
+                <div class="tl-desc">US-only pilot. $200k+ minimum spend. CPM bidding only.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">2</div>
+              <div>
+                <div class="tl-date">March 2026</div>
+                <div class="tl-desc">OpenAI confirms Australia, NZ &amp; Canada as first international markets.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">3</div>
+              <div>
+                <div class="tl-date">17 April 2026</div>
+                <div class="tl-desc">ChatGPT Ads go live in Australia for Free and Go-tier users.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">4</div>
+              <div>
+                <div class="tl-date">22 May 2026</div>
+                <div class="tl-desc">Self-serve Ads Manager opens. No minimum spend. CPC bidding + Conversions API + pixel tracking all ship.</div>
+              </div>
+            </div>
+            <div class="tl-item active">
+              <div class="tl-dot">★</div>
+              <div>
+                <div class="tl-date">Now — Your Window</div>
+                <div class="tl-desc">Fewer advertisers = lower CPCs and higher share of voice. This advantage compounds over time.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════════ -->
+<section class="section section--grey" id="how-it-works">
+  <div class="container">
+    <div class="section-header section-header--center">
+      <div class="eyebrow" style="justify-content:center">How ChatGPT Ads Work</div>
+      <h2 class="h2" style="color:var(--navy)">The most intent-rich ad placement ever built</h2>
+      <p class="section-subtext">A ChatGPT ad appears as a clearly labelled <strong>Sponsored</strong> result beneath the AI's organic answer — shown to someone mid-conversation, actively researching. Not a banner. Not an interruption. Your brand in the moment of decision.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card fade-up">
+        <div class="how-icon">🎯</div>
+        <h3>Conversational targeting</h3>
+        <p>You describe situations using plain-language "context hints." OpenAI matches those to live conversations. No keyword lists. No demographic layers. The conversation IS the targeting.</p>
+      </div>
+      <div class="how-card fade-up">
+        <div class="how-icon">🍪</div>
+        <h3>Cookieless by design</h3>
+        <p>Ad matching is based on the meaning of the live conversation — not cookies or third-party profiles. As cookie infrastructure collapses, this clean signal becomes more valuable, not less.</p>
+      </div>
+      <div class="how-card fade-up">
+        <div class="how-icon">✏️</div>
+        <h3>Text-only format</h3>
+        <p>40-char headline, 150-char description, URL. No video. No design budget. The format rewards clarity and a sharp offer — which suits a well-run business far more than a big brand.</p>
+      </div>
+      <div class="how-card fade-up">
+        <div class="how-icon">🛡️</div>
+        <h3>Ads never influence the answer</h3>
+        <p>OpenAI confirmed: advertising does not affect ChatGPT's organic responses. The Sponsored box is visually and algorithmically separate from the answer above it. Trust the AI. Use the ad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     WHO WE HELP
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Honest Fit Check</div>
+      <h2 class="h2" style="color:var(--navy)">Is ChatGPT Ads right for your business?<br>An honest read — not a blanket yes.</h2>
+      <p class="section-subtext">ChatGPT Ads delivers its strongest results where buying decisions involve a research phase. The more complex the purchase, the more likely a prospect is to ask an AI tool before they ever type a search query.</p>
+    </div>
+    <div class="industry-grid">
+      <div class="industry-card good fade-up">
+        <div class="industry-icon">💼</div>
+        <span class="industry-badge good">✓ Strong fit</span>
+        <h3>B2B & Professional Services</h3>
+        <p>29% of B2B buyers already shortlist via ChatGPT. Consulting, accounting, advisory, technology — your buyers describe their problems to AI before they search. Be in that conversation.</p>
+      </div>
+      <div class="industry-card good fade-up">
+        <div class="industry-icon">🛋️</div>
+        <span class="industry-badge good">✓ Strong fit</span>
+        <h3>Considered-Purchase Ecommerce</h3>
+        <p>Furniture, electronics, home renovation — buyers research for weeks. ChatGPT Ads build your brand presence before the Google search even happens. The shortlist gets set before they search.</p>
+      </div>
+      <div class="industry-card good fade-up">
+        <div class="industry-icon">🏥</div>
+        <span class="industry-badge good">✓ Strong fit</span>
+        <h3>Dental & Allied Health</h3>
+        <p>Patients weigh options carefully before booking. Research-phase advertising fits the healthcare decision cycle well. Health category restrictions apply — we check eligibility first.</p>
+      </div>
+      <div class="industry-card good fade-up">
+        <div class="industry-icon">🎓</div>
+        <span class="industry-badge good">✓ Strong fit</span>
+        <h3>Education & Training</h3>
+        <p>Course providers, RTOs, education SaaS. Parents and career-changers research extensively before committing. AU ChatGPT usage more than doubled in the 12 months leading up to the ad launch.</p>
+      </div>
+      <div class="industry-card good fade-up">
+        <div class="industry-icon">🏘️</div>
+        <span class="industry-badge good">✓ Strong fit</span>
+        <h3>Real Estate & High-Value Trades</h3>
+        <p>Property research, renovation planning, solar, extensions — considered decisions where buyers research their options thoroughly before engaging anyone.</p>
+      </div>
+      <div class="industry-card caution fade-up">
+        <div class="industry-icon">📍</div>
+        <span class="industry-badge caution">~ We'll advise honestly</span>
+        <h3>Local-Only Businesses</h3>
+        <p>Suburb and city-level targeting isn't available yet — country-level only. If your model depends on hyper-local reach, we'll lead with Google Ads first and add ChatGPT Ads once geo-targeting matures.</p>
+      </div>
+    </div>
+    <div class="callout-box amber">
+      <div class="callout-icon">💡</div>
+      <p><strong>Not sure where you fit?</strong> Book a free eligibility call. We'll tell you honestly whether ChatGPT Ads make sense for your business right now — and if they don't, we'll tell you why and what to do instead. You get a real recommendation, not a sales pitch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Mid-page CTA -->
+<div class="mid-cta-banner">
+  <div class="container">
+    <h2 class="h2">Not sure if ChatGPT Ads are right for you?</h2>
+    <p>We'll tell you honestly on a free 20-minute call — no obligation, no pitch.</p>
+    <a href="#book" class="btn btn--primary btn--lg">Book a Free Strategy Call →</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     WHY E-WEB MARKETING
+══════════════════════════════════════════════ -->
+<section class="section section--navy">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow eyebrow--light">Why E-Web Marketing</div>
+      <h2 class="h2 text-white">The six things that actually matter<br>on a serious ChatGPT Ads engagement.</h2>
+      <p class="section-subtext" style="color:rgba(255,255,255,.55);max-width:620px">The Australian ChatGPT Ads market is two camps right now: agencies deciding whether to learn the platform, and freelancers who learned the term last quarter. The differentiators that matter are built over years of running paid media at scale.</p>
+    </div>
+    <div class="reasons-grid">
+      <div class="reason-card fade-up">
+        <div class="reason-card-header">
+          <div class="reason-num">1</div>
+          <h3>We're already running live campaigns</h3>
+        </div>
+        <p>Not a roadmap slide. Live campaigns, real client budgets, real conversion tracking in our portfolio today. We know which context hints earn placements and which burn budget — because we spent ours finding out. The first time we open the Ads Manager will not be on your account.</p>
+      </div>
+      <div class="reason-card fade-up">
+        <div class="reason-card-header">
+          <div class="reason-num">2</div>
+          <h3>[X]+ years of paid media pattern recognition</h3>
+        </div>
+        <p>Every new ad platform rewards the same fundamentals. We've watched Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads and Microsoft Advertising each launch and mature. The agencies that did well across every launch applied the same paid media discipline to the new channel. ChatGPT Ads is no different.</p>
+      </div>
+      <div class="reason-card featured fade-up">
+        <div class="standout-tag">★ Our Unique Advantage</div>
+        <div class="reason-card-header">
+          <div class="reason-num">3</div>
+          <h3>Paid + GEO + AI Chatbot — the full AI journey</h3>
+        </div>
+        <p>Paid ChatGPT Ads place you <em>below</em> the AI's answer. GEO (Generative Engine Optimisation) places you <em>inside</em> the answer. An AI chatbot on your site captures visitors 24/7 after they click. Most agencies sell one slice of the AI journey — we run the whole thing as one joined-up strategy, briefed once, reported in one dashboard.</p>
+      </div>
+      <div class="reason-card fade-up">
+        <div class="reason-card-header">
+          <div class="reason-num">4</div>
+          <h3>Senior team — no juniors on your budget</h3>
+        </div>
+        <p>The same senior specialist managing your Google Ads manages your ChatGPT Ads. No call centre layer. No junior staff learning a new channel on your spend. When something needs urgent attention, you speak to the people doing the actual work.</p>
+      </div>
+      <div class="reason-card fade-up">
+        <div class="reason-card-header">
+          <div class="reason-num">5</div>
+          <h3>Plain-English reporting — no vanity metrics</h3>
+        </div>
+        <p>Monthly reports you can actually read: what's working, what each click costs, and what we're doing next. No 40-page data dumps. No screenshots dressed as insight. You'll always know exactly where your budget went and why.</p>
+      </div>
+      <div class="reason-card fade-up">
+        <div class="reason-card-header">
+          <div class="reason-num">6</div>
+          <h3>No lock-in — honest advice first</h3>
+        </div>
+        <p>We won't recommend ChatGPT Ads unless the numbers make sense for your size and sector. If the honest answer is "not yet," that's what you'll hear on the first call — not after six months of billing against a channel that won't pay back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     WHAT'S INCLUDED
+══════════════════════════════════════════════ -->
+<section class="section section--grey">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">The Service</div>
+      <h2 class="h2" style="color:var(--navy)">Six workstreams. End to end.<br>Senior team throughout.</h2>
+      <p class="section-subtext">Strategy, setup and ongoing optimisation — completely in-house. No learning curve on your budget. No outsourced execution. The Ads Manager build, context-hint strategy, ad creative, conversion tracking, landing page alignment and reporting: all handled by the same team.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-num">01</div>
+        <h3>Context Hint Strategy</h3>
+        <p>Map the questions your buyers ask ChatGPT. Build scenario descriptions — not keyword lists — that match those conversations. Getting this right is most of the job. Done poorly, your budget reaches conversations where you have nothing useful to say.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">02</div>
+        <h3>Campaign Build & Ads Manager Setup</h3>
+        <p>Account configuration, budget allocation, CPC vs CPM selection based on your objective, ad group architecture, full Ads Manager setup. We default to CPC for performance objectives — and only move to CPM where the brief is genuinely upper-funnel reach.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">03</div>
+        <h3>Ad Copy That Earns the Click</h3>
+        <p>Copy written for the post-answer moment. Your ad appears after the AI has already given someone an answer — generic Google copy dies here. We test angles that complement the AI's response, lead with specific value it didn't cover, and use proof points that match the buyer's stated situation.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">04</div>
+        <h3>Conversion Tracking Setup</h3>
+        <p>Pixel + Conversions API implementation. Leads, sign-ups, purchases and calls all tracked. We wire ChatGPT Ads tracking into the same reporting view as your Google Ads and Meta campaigns — one source of truth, not five disconnected dashboards. If we can't measure it, we don't scale it.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">05</div>
+        <h3>Landing Page Alignment</h3>
+        <p>The ad sets an expectation. The landing page has to honour it. A mismatch between the two is where ChatGPT Ads spend dies. We audit your post-click experience before campaigns go live, and where the page needs work, we coordinate the fix before a dollar goes out.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-num">06</div>
+        <h3>Reporting & Optimisation</h3>
+        <p>Monthly reporting in plain English: impressions, clicks, CTR, conversions, cost per result, and what to test next. Weekly optimisation cycles on creative, context-hint refinement, and budget reallocation toward what's actually performing. You should never have to translate your own ad report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     VS GOOGLE
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">ChatGPT Ads vs Google Ads</div>
+      <h2 class="h2" style="color:var(--navy)">Different stage of the journey.<br>Most strong advertisers run both.</h2>
+      <p class="section-subtext">The wrong question is "which one replaces the other." The right question is <em>where is my buyer right now?</em> Google captures intent at the moment someone decides to search. <strong>ChatGPT captures intent 2–4 weeks earlier, while they're still working out what to ask.</strong></p>
+    </div>
+    <div class="vs-table-wrap">
+      <table class="vs-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="chatgpt-col">ChatGPT Ads</th>
+            <th class="google-col">Google Ads</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Targets</td>
+            <td>The meaning of a live conversation (context hints)</td>
+            <td>Keywords typed at the moment of search</td>
+          </tr>
+          <tr>
+            <td>Buyer stage</td>
+            <td>Research &amp; consideration — 2–4 weeks before purchase</td>
+            <td>Decision &amp; purchase intent — at the moment of search</td>
+          </tr>
+          <tr>
+            <td>Ad placement</td>
+            <td>Sponsored box below the AI's organic answer</td>
+            <td>Above and alongside organic search results</td>
+          </tr>
+          <tr>
+            <td>Targeting options</td>
+            <td>Contextual, country-level (suburb targeting coming)</td>
+            <td>Mature: location, demographics, audience lists, remarketing</td>
+          </tr>
+          <tr>
+            <td>Attribution</td>
+            <td>Live since May 2026 — Conversions API + pixel available</td>
+            <td>Mature, well-benchmarked Australian CPAs available</td>
+          </tr>
+          <tr>
+            <td>Best for</td>
+            <td>Considered purchases, B2B, brand entry before the shortlist sets</td>
+            <td>Direct response, local, high-intent purchase moments</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout-box navy" style="margin-top:20px">
+      <div class="callout-icon">⚡</div>
+      <p style="color:rgba(255,255,255,.8)"><strong style="color:#fff">The right answer is usually both.</strong> We manage Google Ads, Meta Ads, and ChatGPT Ads under one roof — one brief, one strategy, one monthly report. When your budget should shift between channels, we tell you before you have to ask.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PLATFORM STATUS
+══════════════════════════════════════════════ -->
+<section class="section section--grey">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Where the Platform Stands</div>
+      <h2 class="h2" style="color:var(--navy)">An honest read — what's live,<br>what's still coming.</h2>
+      <p class="section-subtext">ChatGPT Ads is weeks old in Australia. Most of the platform is live and usable. A few capabilities are still maturing. Anyone telling you it's fully mature is selling. Anyone telling you it isn't ready hasn't bothered to learn it.</p>
+    </div>
+    <div class="platform-grid">
+      <div class="platform-col live">
+        <div class="platform-col-header">
+          <span>✓</span> Live & usable right now
+        </div>
+        <div class="platform-item"><span class="pi-icon">✓</span> Context-hint targeting (conversational matching)</div>
+        <div class="platform-item"><span class="pi-icon">✓</span> Both CPC and CPM bidding strategies</div>
+        <div class="platform-item"><span class="pi-icon">✓</span> Conversions API + pixel-based measurement</div>
+        <div class="platform-item"><span class="pi-icon">✓</span> Self-serve Ads Manager at ads.openai.com</div>
+        <div class="platform-item"><span class="pi-icon">✓</span> Country-level targeting across Australia</div>
+        <div class="platform-item"><span class="pi-icon">✓</span> No minimum spend requirement</div>
+      </div>
+      <div class="platform-col coming">
+        <div class="platform-col-header">
+          <span>⏳</span> Coming — we monitor and advise
+        </div>
+        <div class="platform-item"><span class="pi-icon">⏳</span> Suburb and city-level geo-targeting</div>
+        <div class="platform-item"><span class="pi-icon">⏳</span> Detailed demographic targeting</div>
+        <div class="platform-item"><span class="pi-icon">⏳</span> Audience list uploads and remarketing</div>
+        <div class="platform-item"><span class="pi-icon">⏳</span> Mature AU CPA benchmarks by category</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PRICING
+══════════════════════════════════════════════ -->
+<section class="section section--navy">
+  <div class="container">
+    <div class="section-header section-header--center">
+      <div class="eyebrow eyebrow--light" style="justify-content:center">Pricing</div>
+      <h2 class="h2 text-white">No minimum spend. No lock-in.<br>Honest numbers from the first call.</h2>
+      <p class="section-subtext" style="color:rgba(255,255,255,.5);margin:14px auto 0">The platform has no minimum spend. Our management fee depends on your sector and goals — we'll give you a realistic range in the first conversation, not the third.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-val">$0</div>
+        <div class="price-lbl">Min. platform spend</div>
+        <div class="price-sub">CPC & CPM available</div>
+      </div>
+      <div class="price-card highlight">
+        <div class="price-val">$5–$8</div>
+        <div class="price-lbl">Est. CPC (AUD)</div>
+        <div class="price-sub">Category dependent</div>
+      </div>
+      <div class="price-card">
+        <div class="price-val">No</div>
+        <div class="price-lbl">Lock-in contracts</div>
+        <div class="price-sub">Month-to-month</div>
+      </div>
+      <div class="price-card">
+        <div class="price-val">Free</div>
+        <div class="price-lbl">Strategy call</div>
+        <div class="price-sub">Honest eligibility check</div>
+      </div>
+    </div>
+    <div style="background:var(--green-bg);border:1.5px solid #86efac;border-radius:var(--radius-lg);padding:20px 28px;display:flex;align-items:center;gap:14px;margin-top:12px">
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0">✓</div>
+      <p style="font-size:15px;font-weight:600;color:#166534">Free strategy call · Honest eligibility assessment · No obligation. If the answer is "not yet" — that's exactly what you'll hear. We don't bill six months against a channel that won't pay back for your business.</p>
+    </div>
+    <div class="dev-note" style="margin-top:20px"><strong>Content:</strong> Replace [management fee] placeholder — add "from $X/month" or a custom pricing note here before publishing.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PROCESS
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header section-header--center">
+      <div class="eyebrow" style="justify-content:center">How We Work</div>
+      <h2 class="h2" style="color:var(--navy)">From first call to scaling — how we run your campaigns</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div class="step-phase">Week 1–2</div>
+        <h3>Eligibility & Strategy</h3>
+        <p>Category eligibility check, conversion infrastructure review, context-hint scenario mapping based on your buyer conversations.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div class="step-phase">Week 3–4</div>
+        <h3>Build & Launch</h3>
+        <p>Full Ads Manager build, ad copy written for the post-answer moment, tracking validated end-to-end — conservative test budget launched only when everything is confirmed.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div class="step-phase">Weeks 5–12</div>
+        <h3>Optimise</h3>
+        <p>Creative testing, context-hint refinement, budget reallocation toward what converts. Monthly plain-English reports, weekly internal optimisation cycles.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <div class="step-phase">Month 4+</div>
+        <h3>Scale What Works</h3>
+        <p>Expand profitable scenarios, integrate new platform features as OpenAI ships them, and make cross-channel recommendations when data supports it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PROOF / TESTIMONIALS
+══════════════════════════════════════════════ -->
+<section class="section section--grey">
+  <div class="container">
+    <div class="section-header section-header--center">
+      <div class="eyebrow" style="justify-content:center">What Clients Say</div>
+      <h2 class="h2" style="color:var(--navy)">Real businesses. Real results.</h2>
+      <p class="section-subtext">ChatGPT Ads is too new for multi-year case studies from anyone. What we can show you is the discipline we apply to every channel, and what that produces for Australian businesses.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="proof-quote">"The E-Web marketing team has been absolutely amazing! Since utilising their services we have seen a fantastic improvement in all of our marketing results — huge growth in enquiries and lead quality."</p>
+        <div class="proof-author">Carl Fameli</div>
+        <div class="proof-biz">Verified Google Review</div>
+      </div>
+      <div class="proof-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="proof-quote">[Replace with your strongest client result — a specific percentage, timeframe and metric. "40% more qualified leads in 90 days" converts far better than general praise. Make it real and attributable.]</p>
+        <div class="proof-author">[Client name]</div>
+        <div class="proof-biz">[Industry · City]</div>
+      </div>
+      <div class="proof-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="proof-quote">[Add a third real testimonial with a specific business name and result. The more specific the better — percentages, timeframes and metrics build trust that general praise never will.]</p>
+        <div class="proof-author">[Client name]</div>
+        <div class="proof-biz">[Industry · City]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mid-page CTA 2 -->
+<div class="mid-cta-banner">
+  <div class="container">
+    <h2 class="h2">Ready to find out if ChatGPT Ads are right for you?</h2>
+    <p>Book a free 20-minute call. Honest eligibility assessment. No obligation.</p>
+    <a href="#book" class="btn btn--primary btn--lg">Book a Free Strategy Call →</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">ChatGPT Ads FAQs</div>
+      <h2 class="h2" style="color:var(--navy)">Real questions Australian businesses ask.</h2>
+      <p class="section-subtext">Every answer below is structured for FAQPage schema — which means Google and AI tools can cite these answers directly in search results and AI responses.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Are ChatGPT Ads available in Australia?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          Yes — live since 17 April 2026, one of the first international markets outside the US. The self-serve Ads Manager is open at ads.openai.com with no minimum spend. Both CPC and CPM bidding are available. Conversions API and pixel-based tracking went live on 22 May 2026.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Who actually sees ChatGPT Ads?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          Only people on the Free tier and the $8/month Go plan. Paid subscribers — Plus ($20/mo), Pro ($200/mo), Team, Business, Enterprise and Education — see no ads at all. The ad-eligible audience skews toward research-phase and casual users, which fits considered-purchase categories well. Under-18s are excluded.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How much do ChatGPT Ads cost in Australia?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          No minimum spend on the platform — that floor was removed in May 2026. CPC typically runs around $3–$5 USD (roughly $5–$8 AUD) per click depending on category. Our management fee depends on your sector and goals. We'll give you a realistic range on the first call, before you commit to anything.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How is this different from Google Ads?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          Google matches keywords at the moment someone decides to search. ChatGPT matches the meaning of a live conversation — 2–4 weeks earlier, while the buyer is still working out what they want. They serve different stages of the buying journey. Most strong Australian advertisers run both — not one instead of the other.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do ChatGPT Ads influence what the AI says about my competitors?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          No. OpenAI has confirmed explicitly: advertising does not influence ChatGPT's organic answers. Your ad sits in a clearly labelled Sponsored box, visually and algorithmically separate from the response above it. Being cited inside the organic answer is GEO — a separate service we also deliver.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can I track conversions from ChatGPT Ads?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          Yes. Conversions API and pixel-based measurement launched 22 May 2026. Leads, sign-ups, purchases and calls are all trackable. We configure ChatGPT Ads tracking to sit in the same reporting dashboard as your Google Ads and Meta campaigns — one source of truth, not five disconnected reports.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can I run ChatGPT Ads alongside my existing Google or Meta campaigns?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          Yes, and for most clients we'd recommend it. ChatGPT Ads build brand presence during the research phase. Google captures decision-stage purchase intent. Meta drives awareness and re-engagement at the top of the funnel. Running all three creates a more complete funnel with measurable hand-off points between stages.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What categories can't advertise on ChatGPT Ads?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          OpenAI restricts categories including gambling, adult content, certain financial products and some pharmaceutical categories. Health advertising has nuances — we check eligibility for each client before recommending the channel. If your category is restricted, we'll tell you immediately and recommend what to do instead.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Why choose E-Web Marketing over other agencies?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">
+          Because we're already running live campaigns — not writing blog posts about whether we should. We specialise in Australian small businesses, we cover the full AI journey (Paid ChatGPT Ads + GEO + AI chatbot), we provide plain-English monthly reporting, and we operate on no lock-in contracts. The first time we open the Ads Manager will not be on your account.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FINAL CTA + FORM
+══════════════════════════════════════════════ -->
+<section class="cta-form-section" id="book">
+  <div class="container">
+    <div class="cta-form-inner">
+      <div class="cta-left">
+        <div class="eyebrow eyebrow--light">Get Started</div>
+        <h2 class="h2" style="color:#fff;margin-bottom:18px">Find out if ChatGPT Ads are right for your business</h2>
+        <p>Tell us what you sell and who you sell it to — we'll tell you honestly whether this channel is worth it for you, and if it is, exactly how we'd run it.</p>
+        <div class="cta-reassurances">
+          <div class="cta-check">
+            <div class="cta-check-icon">✓</div>
+            Free 20-minute strategy call
+          </div>
+          <div class="cta-check">
+            <div class="cta-check-icon">✓</div>
+            Honest eligibility assessment — no obligation
+          </div>
+          <div class="cta-check">
+            <div class="cta-check-icon">✓</div>
+            If the answer is "not yet," that's what you'll hear
+          </div>
+          <div class="cta-check">
+            <div class="cta-check-icon">✓</div>
+            No lock-in. No minimum spend. Real advice.
+          </div>
+          <div class="cta-check" style="margin-top:8px;color:rgba(255,255,255,.4);font-size:13px">
+            Or call 1300 792 811 · Mon–Fri 9am–5:30pm · Chatswood, Sydney
+          </div>
+        </div>
+      </div>
+      <div class="cta-form-box">
+        <div class="dev-note" style="margin-bottom:20px"><strong>Developer:</strong> Replace this form with your Gravity Forms / HubSpot / WPForms embed. Keep the dark glass styling — the form is pre-styled to match.</div>
+        <div class="form-row">
+          <div class="form-field"><input type="text" placeholder="First name"></div>
+          <div class="form-field"><input type="text" placeholder="Last name"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><input type="email" placeholder="Email address"></div>
+          <div class="form-field"><input type="tel" placeholder="Phone number"></div>
+        </div>
+        <div class="form-full">
+          <div class="form-field"><input type="url" placeholder="Website URL"></div>
+        </div>
+        <div class="form-full">
+          <div class="form-field"><input type="text" placeholder="What do you sell? (brief description)"></div>
+        </div>
+        <button class="form-submit">Book My Free Strategy Call →</button>
+        <div class="form-note">No obligation · Honest advice · We respond within 1 business day</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">e<span>web</span>marketing</div>
+      <div class="footer-copy">© 2026 E-Web Holding Pty Ltd · Chatswood NSW · ABN [XX XXX XXX XXX]</div>
+      <div class="footer-links">
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-conditions/">Terms & Conditions</a>
+        <a href="/sitemap/">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+// FAQ accordion
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  // close all
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
